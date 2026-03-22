@@ -1,0 +1,77 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&display=swap');
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-display: "Playfair Display", serif;
+  --font-sans: "Poppins", sans-serif;
+  
+  --color-primary: #ff7a18;
+  --color-secondary: #ffb347;
+  --color-dark: #1e1e1e;
+  --color-fafafa: #fafafa;
+}
+
+@layer base {
+  body {
+    @apply bg-fafafa text-dark antialiased transition-colors duration-300;
+  }
+  
+  .dark body {
+    @apply bg-[#121212] text-gray-100;
+  }
+}
+
+@layer components {
+  .dark .bg-white {
+    @apply bg-[#1e1e1e] border-gray-800;
+  }
+  
+  .dark .bg-fafafa {
+    @apply bg-[#121212];
+  }
+  
+  .dark .text-dark {
+    @apply text-gray-100;
+  }
+  
+  .dark .text-gray-500, .dark .text-gray-600 {
+    @apply text-gray-400;
+  }
+
+  .dark .border-gray-100 {
+    @apply border-gray-800;
+  }
+
+  .dark .shadow-sm {
+    @apply shadow-none;
+  }
+}
+
+@layer utilities {
+  .line-clamp-2 {
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  .line-clamp-3 {
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+}
+
+/*
+ * Container override — unlayered CSS wins over all @layer rules (including
+ * Tailwind's own utility layer), so this beats both the built-in container
+ * width and any px-* padding utility on the same element.
+ */
+.container {
+  max-width: 1380px;
+  margin-left: auto;
+  margin-right: auto;
+  padding-left: clamp(1rem, 2vw, 2rem) !important;
+  padding-right: clamp(1rem, 2vw, 2rem) !important;
+}
